@@ -807,6 +807,15 @@ input, textarea { font-family: inherit; }
   .notes-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* ─── Mobile header (768px and below) ───────────────── */
+@media (max-width: 768px) {
+  #search              { display: none; }
+  .hdr-name            { display: none; }
+  #btn-back[disabled]  { display: none; }
+  .hdr-nav             { gap: 16px; }
+  .nav-link            { font-size: 13px; }
+}
+
 @media (max-width: 680px) {
   #app { top: 10px; left: 10px; right: 10px; bottom: 10px; border-radius: 14px; }
   .notes-grid { grid-template-columns: repeat(2, 1fr); }
