@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liza Ugrekhelidze</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Cycling scan background — always behind everything -->
+  <!-- TO ADD SCANS: add a <div class="bg-slide" style="background-image:url('assets/scans/FILENAME.jpeg')"></div> per image -->
+  <!-- First slide must also have class "active" -->
+  <div id="bg">
+    <div class="bg-slide active" style="background-image:url('assets/scans/IMG_9070.jpeg')"></div>
+    <div class="bg-slide" style="background-image:url('assets/scans/IMAG0091.jpeg')"></div>
+    <div class="bg-slide" style="background-image:url('assets/scans/IMG_8869.jpeg')"></div>
+    <div class="bg-slide" style="background-image:url('assets/scans/IMG_8874.jpeg')"></div>
+    <div class="bg-slide" style="background-image:url('assets/scans/IMG_8877.jpeg')"></div>
+    <div class="bg-slide" style="background-image:url('assets/scans/IMG_4552.JPG')"></div>
+  </div>
+
+  <!-- Landing screen -->
+  <section id="landing">
+    <div id="landing-card">
+      <div class="card-chrome">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="card-body">
+        <h1 class="card-name">LIZA UGREKHELIDZE</h1>
+        <p class="card-sub"><em>Copywriter,<br>Who's got some notes</em></p>
+        <button id="enter-btn" class="enter-arrow" aria-label="Enter portfolio">›</button>
+      </div>
+    </div>
+    <p class="bg-credit">© All background images are hand-scanned by the creator</p>
+  </section>
+
+  <!-- App window -->
+  <section id="app">
+
+    <!-- Top toolbar -->
+    <header id="app-header">
+      <div class="hdr-left">
+        <button class="hdr-icon" id="btn-list" title="List view">
+          <svg width="17" height="13" viewBox="0 0 17 13" fill="none">
+            <rect width="17" height="2" rx="1" fill="currentColor"/>
+            <rect y="5.5" width="17" height="2" rx="1" fill="currentColor"/>
+            <rect y="11" width="17" height="2" rx="1" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="hdr-icon" id="btn-grid" title="Grid view">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+            <rect width="6.5" height="6.5" rx="1" fill="currentColor"/>
+            <rect x="8.5" width="6.5" height="6.5" rx="1" fill="currentColor"/>
+            <rect y="8.5" width="6.5" height="6.5" rx="1" fill="currentColor"/>
+            <rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="hdr-icon hdr-back" id="btn-back" disabled title="Back">
+          <svg width="9" height="15" viewBox="0 0 9 15" fill="none">
+            <path d="M7.5 1L1.5 7.5L7.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="hdr-nav">
+        <a href="#" class="nav-link" data-goto="about">About</a>
+        <a href="#" class="nav-link active" data-goto="notes">Notes</a>
+        <a href="#" class="nav-link" data-goto="contact">Contact</a>
+      </nav>
+
+      <div class="hdr-right">
+        <input type="search" id="search" placeholder="Search" autocomplete="off" aria-label="Search notes">
+        <span class="hdr-name">Liza Ugrekhelidze</span>
+      </div>
+    </header>
+
+    <!-- Grid view -->
+    <div id="view-grid">
+      <div class="grid-section">
+        <h2 class="section-title">Notes</h2>
+        <div class="notes-grid" id="grid-top"></div>
+      </div>
+      <div class="grid-section">
+        <h2 class="section-title">More Notes</h2>
+        <div class="notes-grid" id="grid-more"></div>
+      </div>
+    </div>
+
+    <!-- Split view -->
+    <div id="view-split">
+      <div id="split-list">
+        <!-- List items injected by JS -->
+      </div>
+      <div id="split-handle" role="separator" aria-orientation="vertical"></div>
+      <div id="split-content">
+        <div id="content-inner">
+          <!-- Note content injected by JS -->
+        </div>
+        <div class="content-sig">Liza Ugrekhelidze</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Password modal for locked note -->
+  <div id="modal-lock" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-lock-icon" aria-hidden="true">
+        <svg width="52" height="64" viewBox="0 0 52 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 28V20C10 12.3 17.2 6 26 6C34.8 6 42 12.3 42 20V28" stroke="#AEAEB2" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <rect x="3" y="27" width="46" height="33" rx="8" fill="#AEAEB2"/>
+        </svg>
+      </div>
+      <h3 id="modal-title">Locked Note</h3>
+      <p class="modal-hint">4 letters. The abbreviation for my dream ad school.</p>
+      <input type="password" id="lock-input" placeholder="Enter password" autocomplete="off" maxlength="4">
+      <p id="lock-error">Wrong password. Try again.</p>
+      <div class="modal-actions">
+        <button id="lock-cancel">Cancel</button>
+        <button id="lock-submit" class="btn-accent">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-label="Image viewer">
+    <div id="lightbox-overlay"></div>
+    <img id="lightbox-img" src="" alt="Portfolio image">
+    <video id="lightbox-video" controls playsinline></video>
+    <button id="lightbox-close" aria-label="Close">×</button>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
