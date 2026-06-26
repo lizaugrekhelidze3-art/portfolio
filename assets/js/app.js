@@ -282,7 +282,7 @@ const NOTES = [
     id: 10,
     title: "This is getting personal",
     category: "Personal Projects",
-    locked: true,
+    locked: false,
     interactive: false,
     preview: "",
     content: `
